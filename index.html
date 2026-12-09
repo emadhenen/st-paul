@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القديس بولس الرسول · حياته ورحلاته ورسائله</title>
+<meta name="description" content="دراسة شاملة للقديس بولس الرسول: حياته ورحلاته التبشيرية على خرائط تفاعلية، وسفر الأعمال والرسائل الأربع عشرة، والكرازة والتجسد والفداء والثالوث والروح القدس والتقليد والأسرار والأبوة والصلاة والكنيسة والنعمة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+/* نفس نظام "بانوراما العهد القديم" و"تاريخ الكنيسة": شريط ملوّن، خط ذهبي، عمود تنقل، عمود قراءة، معرض صفحات المحاضرة.
+   اللون الكحلي يميّز دراسة القديس بولس. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#141a22,#e8edf3);--mute:light-dark(#58616d,#a9b3bf);--lapis:light-dark(#17375e,#9cc2f0);--link:light-dark(#1d4f91,#9fc1ff);--band:light-dark(#17375e,#0f2238);--red:light-dark(#9a3b1c,#ff9f7d);--gold:light-dark(#b8891f,#e2b956);--panel:light-dark(#f3f5f8,#18202a);--line:light-dark(#dde3ea,#2c3744);--hl:light-dark(#ffe9a8,#5b4710)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font,"Times New Roman"),Times,"Liberation Serif",serif;font-size:var(--fs,17px);line-height:1.8;overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:var(--hfont,"Times New Roman"),Times,"Liberation Serif",serif;line-height:1.3;text-wrap:balance}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 26px;border-bottom:3px solid var(--gold)}
+.top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:14px 32px;align-items:end}
+header h1{margin:0;font-size:calc(clamp(28px,4.2vw,44px)*var(--hz,1));font-weight:700}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:4px 0 0;color:#dfe8f3;font-size:16px}
+.tools{display:flex;gap:10px;align-items:center;position:relative}
+.sbox{position:relative;flex:1}
+.sbox input{width:100%;font:inherit;font-size:17px;padding:11px 46px 11px 14px;border-radius:10px;border:2px solid transparent;background:#fff;color:#141a22;min-height:48px}
+.sbox input:focus{outline:none;border-color:var(--gold)}
+.sbox svg{position:absolute;right:14px;top:14px;width:20px;height:20px;stroke:#58616d}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);white-space:nowrap;font-weight:700}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:22px 0 40px}
+nav h4{margin:18px 0 4px;font-size:14px;color:var(--gold);font-weight:700}
+nav a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.5}
+nav a:hover{background:var(--panel)}
+nav a.on{background:var(--lapis);color:var(--bg)}
+nav a.tool{font-weight:700;color:var(--lapis)}
+nav a.tool.on{color:var(--bg)}
+.menu{display:none}
+main{padding:26px 0 70px}
+.crumb{color:var(--gold);font-size:15px;margin:0}
+main h2.title{font-size:calc(clamp(28px,3.8vw,42px)*var(--hz,1));margin:2px 0 6px;color:var(--lapis)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:1.05em}
+.doc h1{font-size:calc(27px*var(--hz,1));margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--gold);color:var(--lapis)}
+.doc h2{font-size:calc(22px*var(--hz,1));margin:28px 0 8px}
+.doc h3{font-size:calc(19px*var(--hz,1));margin:22px 0 6px}
+.doc p,.doc li{max-width:76ch}
+.doc ul,.doc ol{padding-inline-start:26px}
+.doc blockquote{margin:14px 0;padding:6px 16px;border-inline-start:3px solid var(--gold);background:var(--panel);border-radius:10px 0 0 10px;max-width:76ch;font-family:var(--vfont,"Amiri"),serif;font-size:1.05em}
+.doc blockquote p{margin:6px 0}
+.note{color:var(--mute);font-size:.92em}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:.92em;line-height:1.6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:start;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.flash{animation:fl 2.2s ease-out}
+@keyframes fl{from{background:var(--hl)}to{background:transparent}}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 14px}
+button:hover{border-color:var(--lapis)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+/* gallery of lecture pages */
+.gal{margin:34px 0 0;background:var(--panel);border-radius:14px;padding:6px 14px}
+.gal>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--lapis)}
+.gal>summary span{font-weight:400;color:var(--mute);font-size:15px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:6px}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start;display:flex;justify-content:center}
+.strip img{max-width:100%;max-height:82vh;height:auto;width:auto;background:#fff;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.gnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px}
+.gnav button{min-width:64px;min-height:52px;font-size:26px;line-height:1;border-radius:14px;background:var(--lapis);color:var(--bg);border:0}
+.gnav button:disabled{opacity:.3;cursor:default}
+.gnav output{font-size:18px;min-width:5.5em;text-align:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 12px}
+.dots button{min-width:30px;min-height:30px;padding:0;font-size:13px;border-radius:8px}
+.dots button.on{background:var(--lapis);color:var(--bg);border-color:var(--lapis)}
+.lb{position:fixed;inset:0;z-index:2000;background:rgba(5,8,12,.94);display:none;flex-direction:column;justify-content:center;align-items:center;padding:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100% - 90px);object-fit:contain;background:#fff;border-radius:8px}
+.lb .gnav{color:#fff}
+.lb .x{position:absolute;top:10px;inset-inline-end:10px;background:#fff;color:#141a22;border:0;font-size:22px;border-radius:50%}
+/* font panel */
+.fp{max-height:80vh;overflow:auto;position:absolute;z-index:1500;top:100%;inset-inline-end:0;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;width:min(330px,calc(100vw - 32px));box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+.fp.open{display:block}
+.fp label{display:block;font-size:15px;margin:0 0 4px;color:var(--mute)}
+.fp select{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-bottom:12px}
+.fsz{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fsz output{flex:1;text-align:center}
+.fp fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 10px 6px;margin:0 0 10px}
+.fp legend{font-weight:700;color:var(--lapis);padding:0 6px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pn a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;max-width:48%}
+.pn small{display:block;color:var(--mute)}
+.res{list-style:none;padding:0;margin:0}
+.res li{padding:12px 0;border-bottom:1px solid var(--line)}
+.res a{text-decoration:none;color:var(--ink);display:block}
+.res b{color:var(--lapis);font-weight:600;font-size:15px}
+.res p{margin:2px 0 0}
+.empty{color:var(--mute)}
+.lede{font-size:1.1em;max-width:70ch;margin:0 0 22px}
+/* home */
+.jband{display:flex;height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:10px 0 22px}
+.jband a{display:flex;flex-direction:column;justify-content:flex-end;padding:8px;color:#fff;text-decoration:none;border-inline-start:1px solid rgba(255,255,255,.35);line-height:1.25;font-size:15px;flex:1;transition:filter .2s}
+.jband a:hover{filter:brightness(1.15)}
+.jband small{font-size:13px;opacity:.9}
+.ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 26px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:14px;padding:14px 16px;border-inline-start:5px solid var(--gold);text-decoration:none;color:var(--ink)}
+.cta .ic{font-size:30px;color:var(--lapis)}
+.cta b{font-size:19px;font-weight:600}
+.cta span{display:block;color:var(--mute);font-size:15px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:24px 0}
+.ecard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:5px solid var(--c)}
+.ecard h3{margin:0 0 6px;font-size:calc(18px*var(--hz,1))}
+.ecard a{display:block;margin-block:3px;font-size:16px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.chip span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--mute))}
+.chip input:checked+span{background:var(--lapis);color:var(--bg);border-color:var(--lapis)}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.box{background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.box h3{margin:0 0 8px;font-size:18px}
+/* journeys */
+.jsel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.jsel button{border-inline-start:6px solid var(--c)}
+.jsel button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+#map{height:min(72vh,640px);border-radius:14px;border:1px solid var(--line);z-index:1}
+.stops{max-height:min(72vh,640px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.stops ol{margin:0;padding-inline-start:28px}
+.stops li{padding:6px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.stops li b{color:var(--lapis)}
+.stops li small{display:block;color:var(--mute)}
+.stops li.on{background:var(--hl)}
+.jinfo{border-inline-start:5px solid var(--c);padding:6px 14px;background:var(--panel);border-radius:10px;margin:0 0 12px}
+.jinfo p{margin:2px 0}
+.leaflet-container{font:inherit}
+.leaflet-popup-content{font-family:var(--font,"Times New Roman"),serif;font-size:15px;line-height:1.6;direction:rtl;text-align:right;margin:10px 14px}
+.leaflet-popup-content b{color:#17375e;font-size:17px}
+.pin{width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px/1 Tahoma,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.lowz .plabel{display:none}
+.plabel{background:rgba(255,255,255,.88);border:0;box-shadow:none;font:600 13px Tahoma,sans-serif;color:#141a22;padding:1px 5px;border-radius:4px}
+/* timeline */
+.tlf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cent{margin:26px 0 8px;font-size:calc(20px*var(--hz,1));color:var(--lapis);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.ev{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:start}
+.ev .y{font-weight:700;white-space:nowrap}
+.ev .y:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:8px}
+.ev a{text-decoration:none;color:var(--ink)}
+.ev a:hover{text-decoration:underline}
+.ev small{color:var(--c);font-weight:600;margin-inline-start:6px}
+/* matrix */
+.mxwrap{overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:12px}
+table.mx{border:0;font-size:14px}
+table.mx th,table.mx td{padding:4px;text-align:center;vertical-align:middle}
+table.mx thead th{position:sticky;top:0;z-index:2;background:var(--band);color:#fff;font-weight:600;min-width:58px;writing-mode:horizontal-tb}
+table.mx tbody th{position:sticky;inset-inline-start:0;background:var(--panel);z-index:1;white-space:nowrap;text-align:start;min-width:110px}
+table.mx tbody th a{color:var(--c);text-decoration:none;font-weight:700}
+table.mx thead th:first-child{inset-inline-start:0;z-index:3}
+.cell{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:50%;border:0;background:var(--c);opacity:.85}
+.cell:hover,.cell.on{opacity:1;outline:3px solid var(--gold)}
+.det{margin:16px 0;border-inline-start:5px solid var(--c);background:var(--panel);border-radius:10px;padding:10px 16px}
+.det h3{margin:0 0 4px}
+.det .r{font-family:var(--vfont,"Amiri"),serif;font-size:1.05em;color:var(--lapis)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp2 select{width:100%;font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.cmpcol h3{margin:10px 0;color:var(--c)}
+.cmpcol .it{border-bottom:1px dashed var(--line);padding:8px 0}
+.cmpcol .it b{display:block}
+.cmpcol .it .r{color:var(--lapis);font-size:.95em}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ecard2{border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);border-top:5px solid var(--lapis);display:block}
+.ecard2 h3{margin:0;color:var(--lapis)}
+.ecard2 small{color:var(--mute);display:block}
+.ecard2 p{margin:6px 0 0;font-size:15px}
+.cardd{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.cardd div{background:var(--panel);border-radius:10px;padding:10px 14px}
+.cardd b{display:block;color:var(--gold);font-size:14px}
+.key{font-family:var(--vfont,"Amiri"),serif;font-size:1.2em;border-inline-start:4px solid var(--gold);padding:8px 14px;background:var(--panel);border-radius:10px 0 0 10px;margin:14px 0}
+.mm{width:100%;max-width:900px;height:auto;display:block;margin:10px auto}
+.mm text{font-family:var(--font,"Times New Roman"),serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags a{padding:3px 10px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;background:var(--c)}
+/* library */
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.book{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.book .cv{background:linear-gradient(135deg,var(--band),#2c5a8c);color:#fff;padding:18px 16px 14px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:3px solid var(--gold)}
+.book .cv em{font-style:normal;font-size:13px;background:rgba(255,255,255,.18);align-self:flex-start;padding:2px 10px;border-radius:999px;margin-bottom:auto}
+.book .cv h3{margin:10px 0 0;font-size:21px;color:#fff}
+.book .bd{padding:12px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.book .bd small{color:var(--mute)}
+.book .bd p{margin:0;font-size:15px;flex:1}
+.book .dl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.book .dl a.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--lapis);color:var(--bg);text-decoration:none;font-weight:700}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:18px max(5vw,16px);text-align:center}
+@media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)}.stops{max-height:none}}
+@media(max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:0}
+nav{display:none}
+.menu{display:block;margin-top:14px}
+.menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px}
+.menu nav{display:block;position:static;max-height:none;padding:6px 0 10px}
+.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.jband{flex-direction:column;height:auto}
+.jband a{min-height:44px;flex-direction:row;justify-content:space-between;align-items:center;border-inline-start:0;border-top:1px solid rgba(255,255,255,.35)}
+.pn a{max-width:100%;flex:1 1 100%}
+.ev{grid-template-columns:minmax(0,1fr)}
+.cmp2{grid-template-columns:minmax(0,1fr)}
+.tools{flex-wrap:wrap}}
+@media print{header .tools,nav,.menu,.gal,.pn,footer,.noprint,.acts,.jsel,.box{display:none!important}.wrap{display:block}.mxwrap,.stops{max-height:none;overflow:visible}#map{height:420px}body{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#17375e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1><a href="#home">القديس بولس الرسول</a></h1><p>حياته ورحلاته ورسائله وفكره اللاهوتي والرعوي، دراسة على محاضرات منهج SPIMS 3021</p></div>
+  <div class="tools">
+   <button type="button" class="hbtn" id="th" aria-label="الوضع الليلي" title="الوضع الليلي / النهاري">🌓</button>
+   <button type="button" class="hbtn" id="fb" aria-expanded="false">Aa الخط</button>
+   <div class="fp" id="fp" role="dialog"></div>
+   <form class="sbox" id="sf" role="search"><input id="q" type="search" autocomplete="off" placeholder="ابحث: النعمة، أفسس، الميرون، أثينا…" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></form>
+  </div>
+ </div>
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main id="main"><p class="empty">…</p></main>
+</div>
+<div class="lb" id="lb" role="dialog"><button type="button" class="x" id="lbx" aria-label="إغلاق">×</button><img id="lbi" alt=""><div class="gnav"><button type="button" id="lbp" aria-label="الصفحة السابقة">→</button><output id="lbc"></output><button type="button" id="lbn" aria-label="الصفحة التالية">←</button></div></div>
+<footer>مبنية على محاضرات منهج «منهجية رسائل القديس بولس الرسول» (SPIMS 3021). صور الصفحات من ملفات المحاضرات الأصلية. الخرائط: Leaflet وEsri.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AD='٠١٢٣٤٥٦٧٨٩';
+const num=n=>String(n).replace(/\d/g,d=>AD[d]);
+const TITLE='القديس بولس الرسول';
+const TOOLS={home:['⌂','الصفحة الرئيسية'],journeys:['🗺','خرائط الرحلات'],timeline:['⏳','الخط الزمني'],matrix:['▦','مصفوفة الموضوعات'],cards:['✉','بطاقات الرسائل'],library:['📚','مكتبة التحميل']};
+let D,S=[],byId={},IX=null,JB={},TB={};
+const nchar=c=>{if(/[ً-ٰٟـ]/.test(c))return '';if(/[أإآٱ]/.test(c))return 'ا';if(c==='ى'||c==='ئ')return 'ي';if(c==='ة')return 'ه';if(c==='ؤ')return 'و';const d=AD.indexOf(c);if(d>=0)return String(d);return c.toLowerCase()};
+const norm=s=>{let o='';for(const c of s)o+=nchar(c);return o};
+const lname=id=>byId[id]?byId[id].title:JB[id]?JB[id].name:TOOLS[id]?TOOLS[id][1]:id;
+/* ---------- theme ---------- */
+const TK='sp-theme';
+function themeApply(v){const r=document.documentElement;if(v)r.dataset.theme=v;else delete r.dataset.theme;$('#th').textContent=v==='dark'?'🌙':v==='light'?'☀️':'🌓';$('#th').title=v==='dark'?'الوضع الليلي':v==='light'?'الوضع النهاري':'حسب الجهاز'}
+/* ---------- gallery & lightbox ---------- */
+let gi=0,LB=[],li=0,_gl=null;
+function gcount(){const st=$('#strip');return st?st.children.length:0}
+function gshow(i,smooth){const st=$('#strip');if(!st)return;const n=st.children.length;gi=Math.max(0,Math.min(n-1,i));st.children[gi].scrollIntoView({behavior:smooth===false?'auto':'smooth',block:'nearest',inline:'start'});gsync()}
+function gsync(){const n=gcount();if(!n)return;$('#gc').textContent=num(gi+1)+' / '+num(n);$$('.gal .gnav [data-g]').forEach(b=>b.disabled=(+b.dataset.g<0?gi===0:gi===n-1));$$('.dots button').forEach((b,k)=>b.classList.toggle('on',k===gi))}
+function lbset(){$('#lbi').src=LB[li];$('#lbc').textContent=num(li+1)+' / '+num(LB.length);$('#lbp').disabled=li===0;$('#lbn').disabled=li===LB.length-1}
+function lbOpen(list,i){LB=list;li=i;$('#lb').classList.add('open');lbset();$('#lbx').focus()}
+function lbClose(){$('#lb').classList.remove('open')}
+function lbGo(d){li=Math.max(0,Math.min(LB.length-1,li+d));lbset();if(LB===_gl)gshow(li,false)}
+/* ---------- nav ---------- */
+function navHtml(){let g='',h='<h4>أدوات الدراسة</h4>';
+ for(const k in TOOLS)h+='<a href="#'+k+'" data-id="'+k+'" class="tool">'+TOOLS[k][0]+' '+esc(TOOLS[k][1])+'</a>';
+ for(const s of S){if(s.group!==g){g=s.group;h+='<h4>'+esc(g)+'</h4>'}h+='<a href="#'+s.id+'" data-id="'+s.id+'">'+esc(s.title)+'</a>'}return h}
+const head=(crumb,title,lede)=>'<p class="crumb">'+esc(crumb)+'</p><h2 class="title">'+esc(title)+'</h2>'+(lede?'<p class="lede">'+lede+'</p>':'');
+const printBtn='<div class="acts noprint"><button type="button" data-print>🖨 طباعة / حفظ PDF</button></div>';
+/* ---------- home ---------- */
+function home(){
+ const band=D.journeys.map(j=>'<a href="#journeys" data-j="'+j.id+'" style="background:'+j.c+'">'+esc(j.name)+'<small>'+esc(j.years)+'</small></a>').join('');
+ const groups=[];for(const s of S){let g=groups.find(x=>x.n===s.group);if(!g){g={n:s.group,s:[]};groups.push(g)}g.s.push(s)}
+ const GC=['#17375e','#7a1f2e','#9a3b1c','#1d3d96','#1f7a6b'];
+ const n=S.reduce((a,s)=>a+s.pages.length,0);
+ return head('الصفحة الرئيسية','رسول الأمم: حياته ورحلاته ورسائله',
+  'دراسة منظمة على محاضرات المنهج: '+num(S.length)+' درسًا تغطي حياة القديس بولس، والرسائل الأربع عشرة، والكرازة في سفر الأعمال والرسائل، والتجسد والفداء والثالوث والروح القدس والتقليد والأسرار، والأبوة والصلاة والكنيسة والنعمة، مع '+num(n)+' صفحة من المحاضرات الأصلية. ابدأ بالخريطة، أو اختر درسًا.')
+ +'<div class="jband">'+band+'</div>'
+ +'<div class="ctas"><a class="cta" href="#journeys"><span class="ic">🗺</span><div><b>خرائط الرحلات</b><span>خريطة تفاعلية لكل رحلة، اضغط على أي مدينة</span></div></a>'
+ +'<a class="cta" href="#matrix"><span class="ic">▦</span><div><b>مصفوفة الموضوعات</b><span>'+num(D.themes.length)+' موضوعًا × الأعمال و١٤ رسالة، وقارن بينها</span></div></a>'
+ +'<a class="cta" href="#cards"><span class="ic">✉</span><div><b>بطاقات الرسائل</b><span>بطاقة وخريطة ذهنية لكل رسالة</span></div></a>'
+ +'<a class="cta" href="#timeline"><span class="ic">⏳</span><div><b>الخط الزمني</b><span>من طرسوس إلى الاستشهاد في روما</span></div></a>'
+ +'<a class="cta" href="#library"><span class="ic">📚</span><div><b>مكتبة التحميل</b><span>'+num(D.lib.length)+' كتب وقراءات إضافية</span></div></a></div>'
+ +'<div class="eras">'+groups.map((g,i)=>'<div class="ecard" style="--c:'+GC[i%GC.length]+'"><h3>'+esc(g.n)+'</h3>'+g.s.map(s=>'<a href="#'+s.id+'">'+esc(s.title)+'</a>').join('')+'</div>').join('')+'</div>'}
+/* ---------- section page ---------- */
+function gallery(s){const n=s.pages.length;
+ return '<details class="gal"><summary>📄 صفحات المحاضرة الأصلية <span>'+num(n)+' صفحة · اضغط على الصفحة لتكبيرها</span></summary><div class="strip" id="strip">'
+ +s.pages.map((f,i)=>'<figure><img loading="lazy" data-i="'+i+'" src="pages/'+f+'" alt="'+esc(s.title)+' صفحة '+num(i+1)+'" width="816" height="1056"></figure>').join('')+'</div>'
+ +'<div class="gnav"><button type="button" data-g="-1" aria-label="الصفحة السابقة">→</button><output id="gc"></output><button type="button" data-g="1" aria-label="الصفحة التالية">←</button></div>'
+ +'<div class="dots">'+s.pages.map((f,i)=>'<button type="button" data-d="'+i+'">'+num(i+1)+'</button>').join('')+'</div></details>'}
+function relThemes(id){const out=[];for(const t of D.themes)for(const b in D.matrix[t.id])if(D.matrix[t.id][b].l===id&&!out.includes(t))out.push(t);return out}
+function page(s){const i=S.indexOf(s),p=S[i-1],n=S[i+1];
+ return '<p class="crumb">'+esc(s.group)+'</p><h2 class="title">'+esc(s.title)+'</h2><p class="sub">'+esc(s.sub)+'</p>'+printBtn
+ +'<article class="doc" id="doc">'+s.html+'</article>'+gallery(s)+'<div class="pn">'
+ +(p?'<a href="#'+p.id+'"><small>السابق</small>'+esc(p.title)+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'"><small>التالي</small>'+esc(n.title)+'</a>':'')+'</div>'}
+/* ---------- journeys ---------- */
+let MAP=null,LAY=null,CURJ='j1';
+function journeys(){
+ return head('أدوات الدراسة','خرائط الرحلات التبشيرية','اختر رحلة لترى مسارها. اضغط على أي مدينة في الخريطة أو في القائمة لتعرف ما حدث فيها، والشاهد من سفر الأعمال، والدرس المرتبط بها.')
+ +'<div class="jsel noprint">'+D.journeys.map(j=>'<button type="button" data-jj="'+j.id+'" style="--c:'+j.c+'">'+esc(j.name)+'</button>').join('')+'<button type="button" data-jj="all" style="--c:#555">كل الرحلات</button></div>'
+ +printBtn.replace('acts noprint','acts noprint" style="margin:0 0 10px')+'<div id="jinfo"></div><div class="mapwrap"><div id="map" role="application" aria-label="خريطة"></div><div class="stops" id="stops"></div></div>'}
+function pinIcon(c,t){return L.divIcon({className:'',html:'<div class="pin" style="background:'+c+'">'+t+'</div>',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12]})}
+function popup(j,st,k){const p=D.places[st.p];
+ return '<b>'+esc(p.n)+'</b><br><span style="color:'+j.c+'">'+esc(j.name)+' · المحطة '+num(k+1)+'</span>'+(st.ev?'<br>'+esc(st.ev):'')+'<br><i>'+esc(st.ref)+'</i>'
+ +(st.l.length?'<br>'+st.l.map(l=>'<a href="#'+l+'">'+esc(lname(l))+'</a>').join(' · '):'')}
+function mapInit(){
+ if(typeof L==='undefined'){$('#map').innerHTML='<p class="empty" style="padding:20px">تعذّر تحميل الخريطة. تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.</p>';return}
+ MAP=L.map('map',{zoomControl:true,attributionControl:true}).setView([37.5,26],5);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:8,attribution:'Tiles © Esri'}).addTo(MAP);
+ LAY=L.layerGroup().addTo(MAP);const zc=()=>$('#map').classList.toggle('lowz',MAP.getZoom()<6);MAP.on('zoomend',zc);drawJ(CURJ);zc()}
+function drawJ(id){CURJ=id;if(!MAP)return;LAY.clearLayers();
+ const js=id==='all'?D.journeys:[JB[id]];const all=[];let lst='';
+ $$('[data-jj]').forEach(b=>b.classList.toggle('on',b.dataset.jj===id));
+ for(const j of js){const pts=j.stops.map(s=>D.places[s.p].ll);all.push(...pts);
+  L.polyline(pts,{color:j.c,weight:4,opacity:.85,dashArray:id==='all'?'6 6':null}).addTo(LAY);
+  const seen={};
+  j.stops.forEach((s,k)=>{const p=D.places[s.p];
+   if(!seen[s.p]){seen[s.p]=L.marker(p.ll,{icon:pinIcon(j.c,num(k+1)),title:p.n}).addTo(LAY);if(id!=='all')seen[s.p].bindTooltip(p.n,{permanent:true,direction:'top',offset:[0,-12],className:'plabel'});seen[s.p]._h=[]}
+   seen[s.p]._h.push(popup(j,s,k));seen[s.p].bindPopup(seen[s.p]._h.join('<hr style="border:0;border-top:1px solid #ddd">'),{maxWidth:300});
+   if(id!=='all')lst+='<li data-st="'+k+'"><b>'+esc(p.n)+'</b>'+(s.ev?' — '+esc(s.ev):'')+'<small>'+esc(s.ref)+(s.l.length?' · '+s.l.map(l=>'<a href="#'+l+'">'+esc(lname(l))+'</a>').join(' · '):'')+'</small></li>'})
+  if(id!=='all')LAY._m=seen}
+ MAP.fitBounds(L.latLngBounds(all).pad(.08));
+ if(id==='all'){$('#jinfo').innerHTML='';$('#stops').innerHTML='<ol>'+D.journeys.map(j=>'<li data-jj="'+j.id+'" style="border-inline-start:5px solid '+j.c+';padding-inline-start:8px"><b>'+esc(j.name)+'</b><small>'+esc(j.years)+' · '+esc(j.ref)+'</small></li>').join('')+'</ol>'}
+ else{const j=JB[id];$('#jinfo').innerHTML='<div class="jinfo" style="--c:'+j.c+'"><p><b>'+esc(j.name)+'</b> · '+esc(j.years)+' · '+esc(j.ref)+'</p><p>'+esc(j.sum)+'</p><p class="note">المرافقون: '+esc(j.comp)+'</p></div>';$('#stops').innerHTML='<ol>'+lst+'</ol>'}}
+function stopGo(k){const j=JB[CURJ];const s=j.stops[k];const m=LAY._m[s.p];MAP.flyTo(D.places[s.p].ll,Math.max(MAP.getZoom(),6),{duration:.6});setTimeout(()=>m.openPopup(),650);$$('#stops li').forEach((li,i)=>li.classList.toggle('on',i===k))}
+/* ---------- timeline ---------- */
+let TF=null;
+function timeline(){const cats=Object.keys(D.cats);if(!TF)TF=new Set(cats);
+ return head('أدوات الدراسة','الخط الزمني لحياة القديس بولس','الأحداث مرتبة زمنيًا مع تاريخ كتابة كل رسالة. التواريخ تقريبية كما يذكرها الدارسون. اضغط على أي حدث لفتح الدرس أو الرحلة.')+printBtn
+ +'<div class="tlf">'+cats.map(c=>'<label class="chip" style="--c:'+D.cats[c].c+'"><input type="checkbox" data-tc="'+c+'"'+(TF.has(c)?' checked':'')+'><span>'+esc(D.cats[c].n)+'</span></label>').join('')+'</div><div id="tlout">'+tlList()+'</div>'}
+function tlList(){let h='',cc=null;const P=[[0,30,'قبل الإيمان'],[30,46,'الدعوة والسنوات الأولى (٣٠–٤٥م)'],[46,58,'الرحلات التبشيرية (٤٦–٥٨م)'],[58,70,'السجن والسنوات الأخيرة (٥٨–٦٨م)']];
+ for(const e of D.tl){if(!TF.has(e.c))continue;const p=P.find(x=>e.s>=x[0]&&e.s<x[1]);if(p!==cc){cc=p;h+='<h3 class="cent">'+esc(p[2])+'</h3>'}
+  const cat=D.cats[e.c];h+='<div class="ev" style="--c:'+cat.c+'"><span class="y">'+esc(e.y)+'</span><a href="#'+(JB[e.l]?'journeys':e.l)+'"'+(JB[e.l]?' data-j="'+e.l+'"':'')+'>'+esc(e.t)+'<small>'+esc(cat.n)+' · '+esc(lname(e.l))+'</small></a></div>'}
+ return h||'<p class="empty">—</p>'}
+/* ---------- matrix ---------- */
+let MX={a:'t:gra',b:'t:red'};
+function matrix(){
+ let h=head('أدوات الدراسة','مصفوفة الموضوعات','كل صف موضوع من موضوعات المحاضرات، وكل عمود سفر الأعمال أو رسالة. الدائرة الملونة تعني أن المحاضرات تناولت الموضوع في هذا السفر؛ اضغط عليها لترى الشواهد والفكرة، أو قارن بين موضوعين أو رسالتين جنبًا إلى جنب.')+printBtn;
+ h+='<div class="mxwrap"><table class="mx"><thead><tr><th>الموضوع</th>'+D.books.map(b=>'<th title="'+esc(b.n)+'"><a href="#cards" data-card="'+(b.id==='acts'?'':b.id)+'" style="color:#fff;text-decoration:none">'+esc(b.a)+'</a></th>').join('')+'</tr></thead><tbody>';
+ for(const t of D.themes){h+='<tr style="--c:'+t.c+'"><th><a href="#'+t.l+'">'+esc(t.n)+'</a></th>'+D.books.map(b=>{const c=D.matrix[t.id][b.id];return '<td>'+(c?'<button type="button" class="cell" data-mt="'+t.id+'" data-mb="'+b.id+'" aria-label="'+esc(t.n+' في '+b.n)+'" title="'+esc(t.n+' · '+b.n)+'"></button>':'')+'</td>'}).join('')+'</tr>'}
+ h+='</tbody></table></div><div id="mdet"><p class="note">اضغط على أي دائرة لعرض التفاصيل.</p></div>';
+ const opts=sel=>'<optgroup label="الموضوعات">'+D.themes.map(t=>'<option value="t:'+t.id+'"'+(sel==='t:'+t.id?' selected':'')+'>'+esc(t.n)+'</option>').join('')+'</optgroup><optgroup label="الأسفار">'+D.books.map(b=>'<option value="b:'+b.id+'"'+(sel==='b:'+b.id?' selected':'')+'>'+esc(b.n)+'</option>').join('')+'</optgroup>';
+ h+='<h2 style="margin-top:30px">قارن جنبًا إلى جنب</h2><div class="box noprint"><div class="cmp2"><select id="mxa" aria-label="العمود الأول">'+opts(MX.a)+'</select><select id="mxb" aria-label="العمود الثاني">'+opts(MX.b)+'</select></div></div><div class="cmp2" id="mxc">'+mxCmp()+'</div>';
+ return h}
+function mxCol(v){const [k,id]=v.split(':');let items=[],title,c;
+ if(k==='t'){const t=TB[id];title=t.n;c=t.c;for(const b of D.books){const x=D.matrix[id][b.id];if(x)items.push([b.n,x])}}
+ else{const b=D.books.find(x=>x.id===id);title=b.n;c='var(--lapis)';for(const t of D.themes){const x=D.matrix[t.id][id];if(x)items.push([t.n,x])}}
+ return '<div class="cmpcol" style="--c:'+c+'"><h3>'+esc(title)+' <small class="note">('+num(items.length)+')</small></h3>'+(items.map(([n,x])=>'<div class="it"><b>'+esc(n)+'</b>'+esc(x.n)+'<div class="r">'+esc(x.r)+' · <a href="#'+x.l+'">'+esc(lname(x.l))+'</a></div></div>').join('')||'<p class="empty">لا توجد خانات.</p>')+'</div>'}
+function mxCmp(){return mxCol(MX.a)+mxCol(MX.b)}
+function mxShow(t,b){const x=D.matrix[t][b],th=TB[t],bk=D.books.find(y=>y.id===b);$$('.cell').forEach(c=>c.classList.toggle('on',c.dataset.mt===t&&c.dataset.mb===b));
+ $('#mdet').innerHTML='<div class="det" style="--c:'+th.c+'"><h3>'+esc(th.n)+' في '+esc(bk.n)+'</h3><p>'+esc(x.n)+'</p><p class="r">'+esc(x.r)+'</p><p><a href="#'+x.l+'">افتح الدرس: '+esc(lname(x.l))+'</a>'+(b!=='acts'?' · <a href="#cards" data-card="'+b+'">بطاقة رسالة '+esc(bk.n)+'</a>':'')+'</p></div>'}
+/* ---------- cards & mind map ---------- */
+let CARD=null;
+function cards(){
+ if(CARD){const c=D.cards.find(x=>x.id===CARD);if(c)return cardPage(c)}
+ return head('أدوات الدراسة','بطاقات الرسائل الأربع عشرة','لكل رسالة بطاقة: الكاتب والمكان والتاريخ، والمناسبة، والفكرة المحورية، والجانب اللاهوتي والرعوي والتعليمي، مع خريطة ذهنية. الرسائل مرتبة كما في الكتاب المقدس.')
+ +'<div class="cards">'+D.cards.map(c=>'<a class="ecard2" href="#cards" data-card="'+c.id+'"><h3>'+esc(c.name)+'</h3><small>'+esc(c.date)+' · '+esc(c.place)+'</small><p>'+esc(c.idea)+'</p></a>').join('')+'</div>'}
+function cardPage(c){const i=D.cards.indexOf(c),p=D.cards[i-1],n=D.cards[i+1];
+ const F=[['إلى','to'],['مكان الكتابة','place'],['التاريخ التقريبي','date'],['المناسبة','occ'],['الفكرة المحورية','idea'],['الجانب اللاهوتي','theo'],['الجانب الرعوي','past'],['الجانب التعليمي','teach']];
+ return '<p class="crumb"><a href="#cards" data-card="">بطاقات الرسائل</a></p><h2 class="title">رسالة '+esc(c.name)+'</h2>'+printBtn
+ +'<div class="key">«'+esc(c.key)+'»</div>'
+ +'<div class="cardd">'+F.map(f=>'<div><b>'+f[0]+'</b>'+esc(c[f[1]])+'</div>').join('')+'</div>'
+ +'<h3>الخريطة الذهنية</h3>'+mindmap(c)
+ +'<h3>موضوعات المحاضرات في هذه الرسالة</h3><div class="tags">'+c.th.map(t=>{const x=D.matrix[t][c.id];return '<a href="#'+x.l+'" style="--c:'+TB[t].c+'" title="'+esc(x.r)+'">'+esc(TB[t].n)+'</a>'}).join('')+'</div>'
+ +'<p><a href="#'+c.l+'">← اقرأ الدرس الكامل: '+esc(lname(c.l))+'</a></p>'
+ +'<div class="pn">'+(p?'<a href="#cards" data-card="'+p.id+'"><small>السابقة</small>'+esc(p.name)+'</a>':'<span></span>')+(n?'<a href="#cards" data-card="'+n.id+'"><small>التالية</small>'+esc(n.name)+'</a>':'')+'</div>'}
+function wrapT(s,max){const w=s.split(' ');const L=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){L.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)L.push(cur);return L.slice(0,4)}
+function mindmap(c){
+ const W=900,H=560,cx=W/2,cy=H/2;const br=[['المناسبة',c.occ,'#9a3b1c'],['الفكرة المحورية',c.idea,'#17375e'],['لاهوتيًا',c.theo,'#5b3a8c'],['رعويًا',c.past,'#1f7a6b'],['تعليميًا',c.teach,'#8a5a00'],['الكتابة',c.place+' · '+c.date,'#b3261e']];
+ let g='';br.forEach((b,i)=>{const a=-Math.PI/2+i*2*Math.PI/br.length;const x=cx+Math.cos(a)*300,y=cy+Math.sin(a)*190;
+  const lines=wrapT(b[1],26),bw=230,bh=34+lines.length*21;
+  g+='<path d="M'+cx+' '+cy+' Q'+((cx+x)/2)+' '+(cy+(y-cy)*0.2)+' '+x+' '+y+'" fill="none" stroke="'+b[2]+'" stroke-width="3" opacity=".6"/>';
+  g+='<g transform="translate('+(x-bw/2)+','+(y-bh/2)+')"><rect width="'+bw+'" height="'+bh+'" rx="12" fill="var(--bg)" stroke="'+b[2]+'" stroke-width="2"/><text x="'+(bw/2)+'" y="22" text-anchor="middle" fill="'+b[2]+'" font-weight="700" font-size="16">'+esc(b[0])+'</text>'
+   +lines.map((l,k)=>'<text x="'+(bw/2)+'" y="'+(44+k*21)+'" text-anchor="middle" fill="currentColor" font-size="14.5">'+esc(l)+'</text>').join('')+'</g>'});
+ return '<svg class="mm" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="خريطة ذهنية لرسالة '+esc(c.name)+'" style="color:var(--ink)">'+g
+ +'<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="var(--band)" stroke="var(--gold)" stroke-width="4"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#fff" font-size="15">رسالة</text><text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" fill="#fff" font-weight="700" font-size="'+(c.name.length>10?17:21)+'">'+esc(c.name)+'</text></svg>'}
+/* ---------- library ---------- */
+function library(){
+ return head('أدوات الدراسة','مكتبة التحميل','كتب وقراءات إضافية خارج المحاضرات، للتحميل والقراءة. اضغط «تحميل» لحفظ الملف، أو افتحه في المتصفح.')
+ +'<div class="libg">'+D.lib.map(b=>'<div class="book"><div class="cv"><em>'+esc(b.cat)+'</em><h3>'+esc(b.t)+'</h3></div><div class="bd"><small>'+esc(b.src)+'</small><p>'+esc(b.d)+'</p>'
+ +'<div class="dl"><a class="btn" href="books/'+b.f+'" download>⬇ تحميل PDF</a><a href="books/'+b.f+'" target="_blank" rel="noopener">فتح</a><span class="note">'+num(b.mb)+' م.ب</span></div><small>مرتبط بدرس: <a href="#'+b.l+'">'+esc(lname(b.l))+'</a></small></div></div>').join('')+'</div>'}
+/* ---------- render ---------- */
+function render(){
+ const id=location.hash.slice(1)||'home';const s=byId[id];const m=$('#main');
+ if(MAP&&id!=='journeys'){MAP.remove();MAP=null}
+ m.innerHTML=s?page(s):id==='journeys'?journeys():id==='timeline'?timeline():id==='matrix'?matrix():id==='cards'?cards():id==='library'?library():home();
+ gi=0;lbClose();_gl=null;
+ const st=$('#strip');if(st){_gl=[...st.querySelectorAll('img')].map(i=>i.src);let tm;st.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=st.clientWidth;const i=Math.round(Math.abs(st.scrollLeft)/w);if(i!==gi){gi=i;gsync()}},80)});gsync()}
+ if(id==='journeys')mapInit();
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+ document.title=(s?s.title+' · ':TOOLS[id]&&id!=='home'?TOOLS[id][1]+' · ':'')+TITLE+' · حياته ورحلاته ورسائله';
+ const md=$('.menu');if(md)md.open=false}
+/* ---------- search ---------- */
+function blocks(root){return [...root.querySelectorAll('h1,h2,h3,p,li,blockquote')].filter(e=>!e.querySelector('p,li'))}
+function buildIndex(){if(IX)return;const dp=new DOMParser(),out=[];
+ for(const s of S){const doc=dp.parseFromString('<div>'+s.html+'</div>','text/html');blocks(doc.body).forEach((e,k)=>{const x=e.textContent.replace(/\s+/g,' ').trim();if(x)out.push({h:'#'+s.id,k,b:s.title,t:x})})}
+ for(const c of D.cards){const x=[c.name,c.to,c.place,c.date,c.occ,c.idea,c.theo,c.past,c.teach,c.key].join(' · ');out.push({h:'#cards',card:c.id,b:'بطاقة رسالة '+c.name,t:x})}
+ for(const t of D.themes)for(const b of D.books){const x=D.matrix[t.id][b.id];if(x)out.push({h:'#matrix',mt:t.id,mb:b.id,b:'المصفوفة · '+t.n+' في '+b.n,t:x.n+' ('+x.r+')'})}
+ for(const j of D.journeys)j.stops.forEach((s,k)=>{if(s.ev)out.push({h:'#journeys',j:j.id,st:k,b:j.name+' · '+D.places[s.p].n,t:D.places[s.p].n+': '+s.ev+' ('+s.ref+')'})});
+ for(const b of D.lib)out.push({h:'#library',b:'المكتبة',t:b.t+' · '+b.src+' · '+b.d});
+ out.forEach(o=>o.n=norm(o.t+' '+o.b));IX=out}
+function snippet(x,words){let n='',map=[];[...x].forEach((c,i)=>{const r=nchar(c);for(const y of r){n+=y;map.push(i)}});
+ let ranges=[];for(const w of words){const p=n.indexOf(w);if(p>=0)ranges.push([map[p],map[p+w.length-1]+1])}
+ ranges.sort((a,b)=>a[0]-b[0]);const ch=[...x];const st=Math.max(0,(ranges[0]?ranges[0][0]:0)-70),en=Math.min(ch.length,st+260);
+ let o=st>0?'… ':'',i=st;for(const [a,b] of ranges){if(a<i||a>=en)continue;o+=esc(ch.slice(i,a).join(''))+'<mark>'+esc(ch.slice(a,Math.min(b,en)).join(''))+'</mark>';i=Math.min(b,en)}
+ return o+esc(ch.slice(i,en).join(''))+(en<ch.length?' …':'')}
+let HITS=[];
+function search(q){const words=norm(q).split(/\s+/).filter(Boolean);if(!words.length){render();return}
+ buildIndex();HITS=IX.filter(x=>words.every(w=>x.n.includes(w)));const M=80;
+ const list=HITS.slice(0,M).map((x,i)=>'<li><a href="'+x.h+'" data-hit="'+i+'"><b>'+esc(x.b)+'</b><p>'+snippet(x.t,words)+'</p></a></li>').join('');
+ $('#main').innerHTML='<p class="crumb">نتائج البحث</p><h2 class="title">«'+esc(q)+'»</h2><p class="lede">'+(HITS.length?num(HITS.length)+' نتيجة'+(HITS.length>M?'، أول '+num(M)+' منها':''):'')+'</p>'+(HITS.length?'<ul class="res">'+list+'</ul>':'<p class="empty">لا توجد نتائج. جرّب كلمة أقصر أو اسمًا واحدًا.</p>');
+ $$('nav a').forEach(a=>a.classList.remove('on'))}
+function jump(k){const d=$('#doc');if(!d)return;const b=blocks(d)[k];if(b){b.scrollIntoView({block:'center'});b.classList.add('flash')}}
+function go(hash,after){$('#q').value='';if(location.hash===hash)render();else{history.pushState(null,'',hash);render()}scrollTo(0,0);if(after)requestAnimationFrame(after)}
+/* ---------- fonts ---------- */
+const FK='sp-font-v1',FDEF={bf:'Times New Roman',hf:'Times New Roman',vf:'Amiri',bz:17,hz:100};let FS={...FDEF};try{Object.assign(FS,JSON.parse(localStorage.getItem(FK)||'{}'))}catch(e){}
+function fontPanel(){
+ const opts=[['Times New Roman','Times New Roman'],['Noto Naskh Arabic','نسخ'],['Amiri','أميري'],['Cairo','القاهرة'],['Tajawal','تجوال'],['Reem Kufi','كوفي'],['Arial','Arial'],['Tahoma','خط الجهاز']].map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');
+ const fs=(k,lg,size)=>'<fieldset><legend>'+esc(lg)+'</legend><label for="'+k+'f">نوع الخط</label><select id="'+k+'f">'+opts+'</select>'+(size?'<label>الحجم</label><div class="fsz"><button type="button" data-k="'+k+'" data-d="-1" aria-label="تصغير">−</button><output id="'+k+'o"></output><button type="button" data-k="'+k+'" data-d="1" aria-label="تكبير">+</button></div>':'')+'</fieldset>';
+ $('#fp').innerHTML=fs('b','النصوص',1)+fs('h','العناوين',1)+fs('v','الآيات',0)+'<p style="margin:4px 0 0"><button type="button" id="fr">رجوع للافتراضي</button></p>';
+ ['b','h','v'].forEach(k=>$('#'+k+'f').addEventListener('change',e=>{FS[k+'f']=e.target.value;fontApply()}));
+ $$('#fp [data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(k==='b')FS.bz=Math.min(28,Math.max(13,FS.bz+(+b.dataset.d)));else FS.hz=Math.min(170,Math.max(70,FS.hz+10*(+b.dataset.d)));fontApply()}));
+ $('#fr').addEventListener('click',()=>{FS={...FDEF};fontApply()});fontApply()}
+function fontApply(){const r=document.documentElement.style;r.setProperty('--font','"'+FS.bf+'"');r.setProperty('--hfont','"'+FS.hf+'"');r.setProperty('--vfont','"'+FS.vf+'"');r.setProperty('--fs',FS.bz+'px');r.setProperty('--hz',FS.hz/100);
+ ['b','h','v'].forEach(k=>{const sel=$('#'+k+'f');if(sel)sel.value=FS[k+'f']});if($('#bo'))$('#bo').textContent=num(FS.bz);if($('#ho'))$('#ho').textContent=num(FS.hz)+'٪';try{localStorage.setItem(FK,JSON.stringify(FS))}catch(e){}}
+/* ---------- init ---------- */
+function init(){
+ S=D.sections;byId=Object.fromEntries(S.map(s=>[s.id,s]));JB=Object.fromEntries(D.journeys.map(j=>[j.id,j]));TB=Object.fromEntries(D.themes.map(t=>[t.id,t]));
+ const nh=navHtml();$('#nav').innerHTML=nh;const det=document.createElement('details');det.className='menu';det.innerHTML='<summary>كل الدروس والأدوات</summary><nav>'+nh+'</nav>';$('#main').before(det);
+ let tv=null;try{tv=localStorage.getItem(TK)}catch(e){}themeApply(tv);
+ $('#th').addEventListener('click',()=>{const cur=document.documentElement.dataset.theme||'';const nx=cur===''?'dark':cur==='dark'?'light':'';try{nx?localStorage.setItem(TK,nx):localStorage.removeItem(TK)}catch(e){}themeApply(nx)});
+ fontPanel();render();
+ addEventListener('hashchange',()=>{if($('#q').value)$('#q').value='';render();scrollTo(0,0)});
+ addEventListener('popstate',()=>{render()});
+ let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),160)});
+ $('#sf').addEventListener('submit',e=>{e.preventDefault();search($('#q').value)});
+ $('#main').addEventListener('change',e=>{const x=e.target;
+  if(x.dataset.tc){x.checked?TF.add(x.dataset.tc):TF.delete(x.dataset.tc);$('#tlout').innerHTML=tlList()}
+  if(x.id==='mxa'||x.id==='mxb'){MX[x.id==='mxa'?'a':'b']=x.value;$('#mxc').innerHTML=mxCmp()}});
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-print]')){print();return}
+  const hit=e.target.closest('[data-hit]');if(hit){e.preventDefault();const x=HITS[+hit.dataset.hit];
+   if(x.card!==undefined){CARD=x.card;go('#cards');return}
+   if(x.mt){go('#matrix',()=>{mxShow(x.mt,x.mb);$('#mdet').scrollIntoView({block:'center'})});return}
+   if(x.j){CURJ=x.j;go('#journeys',()=>setTimeout(()=>stopGo(x.st),300));return}
+   go(x.h,x.k!==undefined?()=>jump(x.k):null);return}
+  const cd=e.target.closest('[data-card]');if(cd){e.preventDefault();CARD=cd.dataset.card||null;go('#cards');return}
+  const jl=e.target.closest('a[data-j]');if(jl){CURJ=jl.dataset.j;if(location.hash==='#journeys'){e.preventDefault();drawJ(CURJ)}return}
+  if(!e.target.closest('#main'))return;
+  const jj=e.target.closest('[data-jj]');if(jj){drawJ(jj.dataset.jj);return}
+  const sti=e.target.closest('#stops li[data-st]');if(sti&&!e.target.closest('a')){stopGo(+sti.dataset.st);return}
+  const cell=e.target.closest('.cell');if(cell){mxShow(cell.dataset.mt,cell.dataset.mb);return}
+  const g=e.target.closest('[data-g]');if(g){gshow(gi+Number(g.dataset.g));return}
+  const d=e.target.closest('.dots [data-d]');if(d){gshow(+d.dataset.d);return}
+  const im=e.target.closest('.strip img');if(im){gi=+im.dataset.i;lbOpen(_gl,gi);return}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'){lbClose();return}if(document.activeElement===$('#q')||/SELECT|INPUT/.test(e.target.tagName))return;
+  if($('#lb').classList.contains('open')){if(e.key==='ArrowLeft')lbGo(1);if(e.key==='ArrowRight')lbGo(-1);return}
+  if(!gcount()||!$('.gal').open)return;if(e.key==='ArrowLeft'){e.preventDefault();gshow(gi+1)}if(e.key==='ArrowRight'){e.preventDefault();gshow(gi-1)}});
+ $('#lbp').addEventListener('click',()=>lbGo(-1));$('#lbn').addEventListener('click',()=>lbGo(1));$('#lbx').addEventListener('click',lbClose);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+ $('#fb').addEventListener('click',e=>{e.stopPropagation();const o=!$('#fp').classList.contains('open');$('#fp').classList.toggle('open',o);$('#fb').setAttribute('aria-expanded',o)});
+ document.addEventListener('click',e=>{if(!e.target.closest('#fp')&&e.target.id!=='fb'){$('#fp').classList.remove('open');$('#fb').setAttribute('aria-expanded','false')}});
+}
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('#main').innerHTML='<p class="empty">تعذّر تحميل البيانات. أعد تحميل الصفحة.</p>'});
+}
+</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}))}</script>
+</body>
+</html>
